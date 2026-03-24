@@ -60,7 +60,7 @@ $CU session grant --id my-session \
 Response includes tier per app:
 - **"full"** — no restrictions (most apps)
 - **"click"** — left-click + scroll only; NO typing, keys, right-click, modifier-clicks, drag (terminals, IDEs)
-- **"read"** — visible in screenshots only, NO interaction (browsers, trading apps)
+- **"read"** — visible in screenshots only, NO interaction (trading apps)
 
 The `--clipboard-read`/`--clipboard-write` flags are separate grants. `--system-key-combos` enables Cmd+Q, Cmd+Tab, etc. which are blocked by default.
 
@@ -180,7 +180,7 @@ $CU apps open --bundle-id com.apple.Notes
 $CU apps list-running
 $CU apps list-installed
 $CU apps classify --bundle-id com.apple.Safari
-  # → {"category": "browser", "tier": "read"}
+  # → {"category": "browser", "tier": "full"}
 $CU apps app-under-point --x 500 --y 300
   # → {"bundleId": "com.apple.Notes"}
 $CU apps unhide --bundle-ids com.apple.Safari
@@ -278,15 +278,14 @@ The tooltip uses native macOS vibrancy styling, auto-places (below > above > rig
 | read | Yes | **No** | **No** | **No** | **No** | **No** | **No** |
 
 **App categories:**
-- **Browsers** (Safari, Chrome, Firefox, Edge, Arc, Brave, Opera, Vivaldi, etc.) → **read**
+- **Browsers** (Safari, Chrome, Firefox, Edge, Arc, Brave, Opera, Vivaldi, etc.) → **full**
 - **Terminals/IDEs** (Terminal, iTerm, VS Code, Cursor, Xcode, JetBrains, etc.) → **click**
 - **Trading/Finance** (Webull, TradingView, Binance, etc.) → **read**
 - **Everything else** → **full**
 
 If you get a tier error, don't try to work around it with AppleScript, System Events, or shell commands. Use the appropriate alternative:
-- Browser (read tier) → use browser extension MCP tools
 - Terminal (click tier) → use the Bash tool for shell commands
-- Read-only non-browser → ask the user to take actions themselves
+- Read-only app → ask the user to take actions themselves
 
 ## Policy-Blocked Apps
 
